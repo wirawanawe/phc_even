@@ -60,7 +60,7 @@ export function AuthProvider({ children }) {
     // Jika sedang menggunakan NextAuth, lakukan signOut agar session terhapus
     try { 
       signOut({ 
-        callbackUrl: '/',
+        callbackUrl: window.location.origin + '/',
         redirect: true
       }) 
     } catch (e) {

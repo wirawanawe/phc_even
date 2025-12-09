@@ -1,15 +1,57 @@
+'use client'
 import Layout from "@/components/layout/Layout";
-import Link from "next/link";
+import { useSiteSettings } from '@/contexts/SiteSettingsContext'
+import { buildBackgroundStyle } from '@/lib/backgroundStyle'
 export default function Home() {
+  const { getSetting } = useSiteSettings()
+  const contactBackground = getSetting('background_contact_section', '/assets/images/backgrounds/service-details-get-touch-bg.jpg')
+  const ctaBackground = getSetting('background_cta_section', 'linear-gradient(90deg, #4A0AB4 0%, #B20D5D 100%)')
+  const organizationAddress = getSetting('organization_address', 'Jl. Sudirman No. 123, Jakarta Pusat')
+  const organizationEmail = getSetting('organization_email', 'info@eventflow.com')
+  const organizationPhone = getSetting('organization_phone', '+62 21 1234 5678')
+  const contactInfo = getSetting('contact_info', {})
+  const socialContacts = []
+  if (contactInfo?.whatsapp) socialContacts.push(contactInfo.whatsapp)
+  if (contactInfo?.telegram) socialContacts.push(contactInfo.telegram)
+
+  const contactEmails = [organizationEmail, contactInfo?.supportEmail].filter(Boolean)
+  const phoneNumbers = [
+    ...(organizationPhone ? organizationPhone.split(',').map(phone => phone.trim()) : []),
+    ...(socialContacts || [])
+  ].filter(Boolean)
+
+  const infoCards = [
+    {
+      title: 'Location',
+      icon: 'icon-pin',
+      values: [organizationAddress],
+      type: 'text'
+    },
+    {
+      title: 'E-mail',
+      icon: 'icon-paper-plan',
+      values: contactEmails,
+      type: 'email'
+    },
+    {
+      title: 'Contact',
+      icon: 'icon-call',
+      values: phoneNumbers,
+      type: 'phone'
+    }
+  ]
+
+  const contactBackgroundStyle = buildBackgroundStyle(contactBackground)
+  const ctaBackgroundStyle = buildBackgroundStyle(ctaBackground)
   return (
     <>
       <Layout headerStyle={4} footerStyle={1} breadcrumbTitle="CONTACT US">
         <div>
           {/*Contact One Start*/}
-          <section className="contact-one">
+          <section className="contact-one" style={contactBackgroundStyle}>
             <div className="container">
               <div className="contact-one__inner">
-                <h3 className="contact-one__title">Write here below?</h3>
+                <h3 className="contact-one__title text-white">Write here below?</h3>
                 <p className="contact-one__text">
                   For your car we will do everything advice, repairs and they
                   can maintenance. We are the some preferred choice
@@ -93,66 +135,38 @@ export default function Home() {
           <section className="contact-two">
             <div className="container">
               <div className="row">
-                {/* Contact Two Single Start */}
-                <div className="col-xl-4 col-lg-4">
-                  <div className="contact-two__single">
-                    <div className="contact-two__icon">
-                      <span className="icon-pin"></span>
+                {infoCards.map((card) => (
+                  <div className="col-xl-4 col-lg-4" key={card.title}>
+                    <div className="contact-two__single">
+                      <div className="contact-two__icon">
+                        <span className={card.icon}></span>
+                      </div>
+                      <h3 className="contact-two__title">{card.title}</h3>
+                      {card.values.length > 0 ? (
+                        card.values.map((value) => (
+                          <p className="contact-two__text text-black" key={value}>
+                            {card.type === 'email' ? (
+                              <a href={`mailto:${value}`}>{value}</a>
+                            ) : card.type === 'phone' ? (
+                              <a href={value.startsWith('http') ? value : `tel:${value}`}>{value}</a>
+                            ) : (
+                              value
+                            )}
+                          </p>
+                        ))
+                      ) : (
+                        <p className="contact-two__text text-black">Coming Soon</p>
+                      )}
                     </div>
-                    <h3 className="contact-two__title">Location</h3>
-                    <p className="contact-two__text">
-                      2972 Westheimer Rd. Santa Ana, <br />
-                      Illinois 85486
-                    </p>
                   </div>
-                </div>
-                {/* Contact Two Single End */}
-
-                {/* Contact Two Single Start */}
-                <div className="col-xl-4 col-lg-4">
-                  <div className="contact-two__single">
-                    <div className="contact-two__icon">
-                      <span className="icon-paper-plan"></span>
-                    </div>
-                    <h3 className="contact-two__title">E-mail</h3>
-                    <p className="contact-two__text">
-                      <a href="mailto:tim.jennings@example.com">
-                        tim.jennings@example.com
-                      </a>
-                    </p>
-                    <p className="contact-two__text">
-                      <a href="mailto:debra.holt@example.com">
-                        debra.holt@example.com
-                      </a>
-                    </p>
-                  </div>
-                </div>
-                {/* Contact Two Single End */}
-
-                {/* Contact Two Single Start */}
-                <div className="col-xl-4 col-lg-4">
-                  <div className="contact-two__single">
-                    <div className="contact-two__icon">
-                      <span className="icon-call"></span>
-                    </div>
-                    <h3 className="contact-two__title">Contact</h3>
-                    <p className="contact-two__text">
-                      <a href="tel:019457896332">019457896332</a>,{" "}
-                      <a href="tel:017485962546">017485962546</a>
-                    </p>
-                    <p className="contact-two__text">
-                      <a href="tel:016457896333">016457896333</a>
-                    </p>
-                  </div>
-                </div>
-                {/* Contact Two Single End */}
+                ))}
               </div>
             </div>
           </section>
           {/*Contact Two End*/}
 
           {/*CTA One Start*/}
-          <section className="cta-one">
+          <section className="cta-one" style={ctaBackgroundStyle}>
             <div className="container">
               <div className="cta-one__inner">
                 <h3 className="cta-one__title">

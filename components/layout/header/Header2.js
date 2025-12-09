@@ -3,6 +3,7 @@ import Link from "next/link"
 import Menu from "../Menu"
 import MobileMenu from "../MobileMenu"
 import { useAuth } from "@/contexts/AuthContext"
+import { useSiteSettings } from '@/contexts/SiteSettingsContext'
 import { useState, useEffect } from "react"
 
 export default function Header2({ scroll, isMobileMenu, handleMobileMenu, isSidebar, handlePopup, handleSidebar }) {
@@ -11,6 +12,8 @@ export default function Header2({ scroll, isMobileMenu, handleMobileMenu, isSide
     const [cartItems, setCartItems] = useState([])
     const [cartItemCount, setCartItemCount] = useState(0)
     const [cartTotal, setCartTotal] = useState(0)
+    const { getSetting } = useSiteSettings()
+    const logoUrl = getSetting('logo_url', '/assets/images/resources/logo-1.png')
 
     const formatPrice = (price) => {
         return new Intl.NumberFormat('id-ID', {
@@ -98,7 +101,7 @@ export default function Header2({ scroll, isMobileMenu, handleMobileMenu, isSide
                 <div className="main-menu__left">
                   <div className="main-menu__logo">
                     <Link href="/">
-                        <img src="/assets/images/resources/logo-1.png" alt="Logo" />
+                        <img src={logoUrl} alt="Logo" />
                     </Link>
                   </div>
                 </div>
@@ -212,7 +215,7 @@ export default function Header2({ scroll, isMobileMenu, handleMobileMenu, isSide
                         <div className="main-menu__left">
                         <div className="main-menu__logo">
                             <Link href="/">
-                                <img src="/assets/images/resources/logo-1.png" alt="Logo" />
+                                <img src={logoUrl} alt="Logo" />
                             </Link>
                         </div>
                         </div>

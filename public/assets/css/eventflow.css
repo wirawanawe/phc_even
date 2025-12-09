@@ -7275,11 +7275,11 @@ ul {
 
 .contact-two__text {
   line-height: 24px;
-  color: var(--eventflow-white);
+  color: rgba(var(--eventflow-black-rgb), .85);
 }
 
 .contact-two__text a {
-  color: var(--eventflow-white);
+  color: var(--eventflow-base);
 }
 
 .contact-two__text a:hover {

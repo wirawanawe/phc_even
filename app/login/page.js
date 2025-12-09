@@ -5,6 +5,8 @@ import Link from 'next/link'
 import Layout from '@/components/layout/Layout'
 import { useAuth } from '@/contexts/AuthContext'
 import { signIn } from 'next-auth/react'
+import { useSiteSettings } from '@/contexts/SiteSettingsContext'
+import { buildBackgroundStyle } from '@/lib/backgroundStyle'
 
 export default function Login() {
   const [formData, setFormData] = useState({
@@ -14,8 +16,12 @@ export default function Login() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const { login, user, loading: authLoading } = useAuth()
+  const { getSetting } = useSiteSettings()
   const router = useRouter()
   const [showPassword, setShowPassword] = useState(false)
+  const logoUrl = getSetting('logo_url', '/assets/images/resources/logo-1.png')
+  const authBackground = getSetting('background_auth_section', 'radial-gradient(1200px 500px at 10% 10%, rgba(99,102,241,.15), transparent), radial-gradient(1000px 400px at 90% 10%, rgba(236,72,153,.15), transparent), linear-gradient(180deg, #0b0d17 0%, #0b0d17 100%)')
+  const authBackgroundStyle = buildBackgroundStyle(authBackground)
 
   // Redirect if user is already logged in
   useEffect(() => {
@@ -28,7 +34,7 @@ export default function Login() {
   if (authLoading) {
     return (
       <Layout breadcrumbTitle="Login">
-        <section className="auth-section">
+      <section className="auth-section" style={authBackgroundStyle}>
           <div className="container">
             <div className="row justify-content-center">
               <div className="col-xl-5 col-lg-7">
@@ -105,7 +111,7 @@ export default function Login() {
             <div className="col-xl-5 col-lg-7">
               <div className="auth-card">
                 <div className="text-center mb-4">
-                  <img src="/assets/images/resources/logo-1.png" alt="EventFlow" className="auth-logo" />
+                  <img src={logoUrl} alt="EventFlow" className="auth-logo" />
                   <h2 className="auth-title">Welcome back</h2>
                   <p className="auth-subtitle">Sign in to continue your journey</p>
                 </div>

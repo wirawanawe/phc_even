@@ -40,7 +40,9 @@ export const authOptions = {
   },
   // Ensure proper URL configuration
   secret: process.env.NEXTAUTH_SECRET,
-  debug: process.env.NODE_ENV === 'development'
+  debug: process.env.NODE_ENV === 'development',
+  // Add explicit URL configuration
+  url: process.env.NEXTAUTH_URL || 'http://localhost:3005'
 }
 
 const handler = NextAuth(authOptions)

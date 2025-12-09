@@ -1,6 +1,11 @@
+'use client'
 import Link from "next/link"
+import { useSiteSettings } from '@/contexts/SiteSettingsContext'
 
 export default function Breadcrumb({ breadcrumbTitle }) {
+    const { getSetting } = useSiteSettings()
+    const headerBg = getSetting('background_page_header', '/assets/images/backgrounds/page-header-bg.jpg')
+
     return (
         <>
             {/*Page Header Start*/}
@@ -8,7 +13,7 @@ export default function Breadcrumb({ breadcrumbTitle }) {
                 <div
                 className="page-header__bg"
                 style={{
-                    backgroundImage: "url(assets/images/backgrounds/page-header-bg.jpg)"
+                    backgroundImage: `url(${headerBg})`
                 }}
                 ></div>
                 <div className="container">
